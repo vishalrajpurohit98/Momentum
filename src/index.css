@@ -1,0 +1,366 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #f2f2f2;
+  --surface: #ffffff;
+  --surface-2: #f2f2f2;
+  --surface-3: #e5e5e5;
+  --ink: #000000;
+  --ink-2: #171717;
+  --muted: #4a4a4a;
+  --border: #000000;
+  --border-strong: #000000;
+
+  --accent: #000000;
+  --accent-deep: #000000;
+  --accent-soft: #e6e6e6;
+  --on-accent: #ffffff;
+
+  --good: #15803d;
+  --good-soft: rgba(21, 128, 61, 0.12);
+  --info: #1d4ed8;
+  --info-soft: rgba(29, 78, 216, 0.12);
+  --warn: #c2410c;
+  --warn-soft: rgba(194, 65, 12, 0.12);
+  --danger: #dc2626;
+  --danger-soft: rgba(220, 38, 38, 0.12);
+  --violet: #6d28d9;
+  --violet-soft: rgba(109, 40, 217, 0.12);
+
+  --font-display: "Oswald", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-body: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-serif: "Fraunces", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --card-shadow: 4px 4px 0px #000000;
+  --btn-shadow: 3px 3px 0px #000000;
+}
+
+@media (min-width: 640px) {
+  :root {
+    --card-shadow: 8px 8px 0px #000000;
+    --btn-shadow: 4px 4px 0px #000000;
+  }
+}
+
+html.dark {
+  --bg: #000000;
+  --surface: #0b0b0b;
+  --surface-2: #161616;
+  --surface-3: #242424;
+  --ink: #ffffff;
+  --ink-2: #e5e5e5;
+  --muted: #a3a3a3;
+  --border: #ffffff;
+  --border-strong: #ffffff;
+
+  --accent: #ffffff;
+  --accent-deep: #d4d4d4;
+  --accent-soft: #222222;
+  --on-accent: #000000;
+
+  --good: #4ade80;
+  --good-soft: rgba(74, 222, 128, 0.16);
+  --info: #60a5fa;
+  --info-soft: rgba(96, 165, 250, 0.16);
+  --warn: #fb923c;
+  --warn-soft: rgba(251, 146, 60, 0.16);
+  --danger: #f87171;
+  --danger-soft: rgba(248, 113, 113, 0.16);
+  --violet: #c4b5fd;
+  --violet-soft: rgba(196, 181, 253, 0.16);
+
+  --card-shadow: 4px 4px 0px #ffffff;
+  --btn-shadow: 3px 3px 0px #ffffff;
+}
+
+@media (min-width: 640px) {
+  html.dark {
+    --card-shadow: 8px 8px 0px #ffffff;
+    --btn-shadow: 4px 4px 0px #ffffff;
+  }
+}
+
+html.amoled.dark {
+  --bg: #000000;
+  --surface: #000000;
+  --surface-2: #111111;
+  --surface-3: #1c1c1c;
+}
+
+/* Accent Palettes */
+html[data-palette="ember"] {
+  --accent: #d97706;
+  --accent-deep: #b45309;
+  --accent-soft: rgba(217, 119, 6, 0.14);
+  --on-accent: #ffffff;
+}
+html.dark[data-palette="ember"] {
+  --accent: #f59e0b;
+  --accent-deep: #d97706;
+  --accent-soft: rgba(245, 158, 11, 0.16);
+  --on-accent: #000000;
+}
+
+html[data-palette="lagoon"] {
+  --accent: #0f9f7a;
+  --accent-deep: #0b7a5d;
+  --accent-soft: rgba(15, 159, 122, 0.14);
+  --on-accent: #ffffff;
+}
+html.dark[data-palette="lagoon"] {
+  --accent: #2fc6a0;
+  --accent-deep: #1fa885;
+  --accent-soft: rgba(47, 198, 160, 0.16);
+  --on-accent: #000000;
+}
+
+html[data-palette="frost"] {
+  --accent: #2563eb;
+  --accent-deep: #1d4ed8;
+  --accent-soft: rgba(37, 99, 235, 0.14);
+  --on-accent: #ffffff;
+}
+html.dark[data-palette="frost"] {
+  --accent: #60a5fa;
+  --accent-deep: #3b82f6;
+  --accent-soft: rgba(96, 165, 250, 0.16);
+  --on-accent: #000000;
+}
+
+html[data-palette="sakura"] {
+  --accent: #c8327b;
+  --accent-deep: #a12360;
+  --accent-soft: rgba(200, 50, 123, 0.14);
+  --on-accent: #ffffff;
+}
+html.dark[data-palette="sakura"] {
+  --accent: #f472b6;
+  --accent-deep: #ec4899;
+  --accent-soft: rgba(244, 114, 182, 0.16);
+  --on-accent: #000000;
+}
+
+html[data-palette="violet"] {
+  --accent: #6d28d9;
+  --accent-deep: #5b21b6;
+  --accent-soft: rgba(109, 40, 217, 0.14);
+  --on-accent: #ffffff;
+}
+html.dark[data-palette="violet"] {
+  --accent: #a78bfa;
+  --accent-deep: #8b5cf6;
+  --accent-soft: rgba(167, 139, 250, 0.16);
+  --on-accent: #000000;
+}
+
+html[data-palette="mono"] {
+  --accent: #000000;
+  --accent-deep: #000000;
+  --accent-soft: #e6e6e6;
+  --on-accent: #ffffff;
+}
+html.dark[data-palette="mono"] {
+  --accent: #ffffff;
+  --accent-deep: #e5e5e5;
+  --accent-soft: #242424;
+  --on-accent: #000000;
+}
+
+/* Font Choices */
+html[data-font="oswald"] {
+  --font-display: "Oswald", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-body: "Plus Jakarta Sans", system-ui, sans-serif;
+}
+html[data-font="outfit"] {
+  --font-display: "Outfit", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-body: "Plus Jakarta Sans", system-ui, sans-serif;
+}
+html[data-font="bricolage"] {
+  --font-display: "Bricolage Grotesque", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-body: "Plus Jakarta Sans", system-ui, sans-serif;
+}
+html[data-font="fraunces"] {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "Plus Jakarta Sans", system-ui, sans-serif;
+}
+html[data-font="jakarta"] {
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-body: "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+html.greyscale {
+  filter: grayscale(1);
+}
+
+html {
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--ink);
+  margin: 0;
+  min-height: 100dvh;
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+.font-serif-editorial {
+  font-family: var(--font-serif);
+}
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Stark Contrast / Brutalist Primitives */
+.brutal-panel {
+  background-color: var(--surface);
+  border: 3px solid var(--border-strong);
+  box-shadow: var(--card-shadow);
+  border-radius: 0;
+}
+
+.brutal-panel-inverted {
+  background-color: var(--ink);
+  color: var(--surface);
+  border: 3px solid var(--border-strong);
+  box-shadow: var(--card-shadow);
+  border-radius: 0;
+}
+
+.brutal-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background-color: var(--ink);
+  color: var(--surface);
+  padding: 4px 8px;
+  display: inline-block;
+}
+
+.brutal-label-inverted {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background-color: var(--surface);
+  color: var(--ink);
+  padding: 4px 8px;
+  display: inline-block;
+}
+
+.brutal-btn {
+  background-color: var(--surface);
+  color: var(--ink);
+  border: 3px solid var(--border-strong);
+  box-shadow: var(--btn-shadow);
+  border-radius: 0;
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.1s ease;
+}
+.brutal-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px var(--border-strong);
+}
+
+.brutal-btn-dark {
+  background-color: var(--accent);
+  color: var(--on-accent);
+  border: 3px solid var(--border-strong);
+  box-shadow: var(--btn-shadow);
+  border-radius: 0;
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  transition: transform 0.1s ease, box-shadow 0.1s ease, opacity 0.1s ease;
+}
+.brutal-btn-dark:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px var(--border-strong);
+}
+
+/* Global Stark Contrast / Brutalist Harmonization across secondary views & controls */
+@layer components {
+  .brutalist-app .rounded-2xl,
+  .brutalist-app .rounded-3xl,
+  .brutalist-app .rounded-xl,
+  .brutalist-app .rounded-lg {
+    border-radius: 0px !important;
+  }
+  .brutalist-app [class*="shadow-[var(--card-shadow)]"] {
+    border-width: 3px !important;
+    border-color: var(--border-strong) !important;
+    box-shadow: var(--card-shadow) !important;
+  }
+  .brutalist-app h1,
+  .brutalist-app h2,
+  .brutalist-app h3 {
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+  }
+  .brutalist-app input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  .brutalist-app select,
+  .brutalist-app textarea {
+    border-radius: 0px !important;
+    border: 2px solid var(--border-strong) !important;
+  }
+}
+
+/* Subtle optional paper grain overlay */
+html.paper-grain body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 999;
+  opacity: 0.035;
+  background-image: radial-gradient(var(--ink) 0.5px, transparent 0.5px);
+  background-size: 4px 4px;
+}
+
+/* Accessible focus outlines */
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Smooth reduced motion compliance */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 0px;
+}
