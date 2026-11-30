@@ -1,0 +1,6 @@
+{
+  "name": "Momentum",
+  "description": "Personal habit tracker, private journal, mood analytics, and guided workouts.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
